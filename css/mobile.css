@@ -1,0 +1,70 @@
+/* mobile.css - Ứng dụng di động theo phong cách ứng dụng nhỏ chạy trong webview (tham chiếu tệp Figma "Mobile - VPPOS (Version 2)"):
+   nền trắng, thanh trạng thái, lời chào có ảnh đại diện, thẻ bo 16 đổ bóng nhẹ, ô chức năng có biểu tượng, nút chính dạng viên, thanh điều hướng dưới có biểu tượng. */
+.appwrap{background:#E9EEF1;padding:20px 16px 32px;gap:32px}
+.phone{--ff:"Be Vietnam Pro","Inter",system-ui,sans-serif;position:relative;width:390px;min-height:800px;max-height:calc(100vh - 110px);height:820px;background:#F6F8FA;border:10px solid #0B1220;border-radius:44px;box-shadow:0 30px 60px -20px rgba(15,23,42,.45);font:400 15px/22px var(--ff);color:#0F172A;overflow:hidden}
+.phone *{font-family:var(--ff)}
+.m-status{display:flex;align-items:center;gap:6px;height:36px;padding:8px 22px 0;background:#fff;font-size:14px;color:#0F172A;flex:none}
+.m-status b{font-weight:600;margin-right:auto}
+.m-sig{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.m-sig i{width:3px;background:#0F172A;border-radius:1px}.m-sig i:nth-child(1){height:4px}.m-sig i:nth-child(2){height:6px}.m-sig i:nth-child(3){height:9px}.m-sig i:nth-child(4){height:12px}
+.m-bat{width:24px;height:12px;border:1.5px solid #0F172A;border-radius:4px;position:relative;margin-left:4px}.m-bat::before{content:"";position:absolute;inset:1.5px;right:5px;background:#0F172A;border-radius:1.5px}.m-bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:#0F172A;border-radius:0 1px 1px 0}
+.m-cap{position:absolute;right:14px;top:44px;z-index:5;display:flex;align-items:center;height:32px;border:1px solid #CBD5E1;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;color:#0F172A}
+.m-cap span{padding:0 11px;line-height:30px}.m-cap span+span{border-left:1px solid #CBD5E1}
+.m-hero{display:flex;align-items:center;gap:12px;padding:10px 110px 14px 18px;background:#fff;flex:none}
+.m-ava{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#007888,#005F6B);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.m-hi{display:flex;flex-direction:column;min-width:0;line-height:18px}.m-hi small{color:#64748B;font-size:12.5px}.m-hi b{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m-hi span{color:#475569;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bar{display:flex;align-items:center;gap:8px;height:48px;padding:0 110px 0 8px;background:#fff;border-bottom:1px solid #E2E8F0;flex:none}
+.m-back{display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 10px 0 4px;color:#0F172A;text-decoration:none;font-weight:500;font-size:15px;border-radius:10px}.m-back:hover{background:#F1F5F9}
+.m-app{display:none}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.phone .m-view{flex:1;overflow-y:auto;padding:14px 16px 20px;background:#F6F8FA;scrollbar-width:none}.phone .m-view::-webkit-scrollbar{display:none}
+.phone .m-h{font:600 20px/28px var(--ff);margin:2px 0 10px;color:#0F172A;letter-spacing:-.01em}
+.phone .m-sec{font:600 16px/24px var(--ff);margin:6px 0 10px}
+.phone h2{font:600 16px/24px var(--ff);margin:0}.phone h3{font:600 15px/22px var(--ff)}
+.phone p{margin:0 0 10px}.phone .mu,.phone small{color:#64748B;font-size:13px;line-height:18px}
+.m-date{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.phone .chip{background:#E6F3F4;border:0;color:#00454E;font:500 12.5px/18px var(--ff);padding:3px 10px;border-radius:999px}
+.phone .card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px -6px rgba(15,23,42,.12);padding:14px;margin:0 0 12px}
+.phone .card-h{margin:0 0 8px;padding:0;border:0}
+.phone .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.phone .tile{position:relative;display:flex;flex-direction:column;gap:2px;min-height:112px;padding:12px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px -6px rgba(15,23,42,.12);text-decoration:none;color:#0F172A}
+.phone .tile:active{transform:scale(.98)}.phone .tile:hover{border-color:#007888}
+.phone .tile b{font:600 14.5px/20px var(--ff)}.phone .tile small{font-size:12.5px;line-height:17px;color:#64748B}
+.tile-i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.t-a .tile-i{background:#E6F3F4;color:#007888}.t-b .tile-i{background:#EEF2FF;color:#4338CA}.t-c .tile-i{background:#FEF3C7;color:#B45309}.t-d .tile-i{background:#DCFAE6;color:#067647}
+.phone .noti{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #EEF2F6;color:inherit;text-decoration:none}.phone .noti:last-child{border-bottom:0;padding-bottom:2px}.phone .noti:first-child{padding-top:2px}
+.phone .noti>div{flex:1;min-width:0}.phone .noti b{font-weight:600;font-size:14.5px}.phone .noti p{margin:2px 0 0;font-size:13px;line-height:19px;color:#475569}
+.phone .btn{min-height:44px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#0F172A;font:600 14.5px/20px var(--ff);padding:10px 16px;box-shadow:none;white-space:normal;text-align:center}
+.phone .btn.sm{min-height:34px;padding:6px 14px;font-size:13px;border-radius:999px;border-color:#007888;color:#00606E;background:#fff;white-space:nowrap}
+.phone .btn-p,.phone .btn.sm.btn-p{background:#007888;border-color:#007888;color:#fff}.phone .btn-a{background:#FBB12F;border-color:#FBB12F;color:#1B1B1B}.phone .btn-d{border-color:#FDA29B;color:#B42318;background:#fff}
+.phone .btn.big{min-height:50px;border-radius:999px;font-size:15.5px;width:100%}
+.phone .vstack{gap:10px}.phone .bar{gap:8px}
+.phone .bar.sticky{position:sticky;bottom:-20px;margin:12px -16px -20px;padding:12px 16px 16px;background:rgba(255,255,255,.96);border-top:1px solid #E2E8F0}
+.phone .bar.sticky .btn{flex:1;border-radius:999px;min-height:50px}
+.phone input,.phone select,.phone textarea{min-height:48px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;font:400 16px/22px var(--ff);padding:10px 14px;color:#0F172A}
+.phone input:focus,.phone select:focus,.phone textarea:focus{outline:0;border-color:#007888;box-shadow:0 0 0 3px rgba(0,120,136,.25)}
+.phone input[type=checkbox],.phone input[type=radio]{min-height:0;width:22px;height:22px;padding:0;accent-color:#007888}
+.phone form.bar{background:#fff;border:1.5px solid #FBB12F;border-radius:999px;padding:4px 4px 4px 6px;margin-bottom:14px;flex-wrap:nowrap}
+.phone form.bar input{border:0;min-height:42px;flex:1;min-width:0;background:transparent;box-shadow:none;padding:8px 10px}.phone form.bar .btn{border-radius:999px;min-height:42px;flex:none}
+.phone .badge{display:inline-flex;align-items:center;border:0;border-radius:999px;padding:2px 9px;font:600 11.5px/17px var(--ff);background:#E2E8F0;color:#334155}
+.phone .badge.ok{background:#DCFAE6;color:#067647}.phone .badge.wa{background:#FEF0C7;color:#93370D}.phone .badge.bad{background:#FEE4E2;color:#B42318}
+.phone .msg{border:0;border-radius:14px;padding:12px 14px;font-size:14px;line-height:20px;background:#E6F3F4;margin:0 0 12px}.phone .msg.ok{background:#DCFAE6}.phone .msg.wa{background:#FEF0C7}.phone .msg.bad{background:#FEE4E2}
+.phone .simbox{border:1px dashed #D0A24A;border-radius:14px;background:#FFFAEB;font-size:12.5px;line-height:18px;padding:10px 12px;margin:12px 0}
+.phone .empty{border:0;background:#F1F5F9;border-radius:14px;padding:24px 12px;font-size:14px;color:#64748B}
+.phone .kv{display:block;margin:0 0 10px}.phone .kv>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EEF2F6;box-shadow:none}.phone .kv>div:last-child{border-bottom:0}
+.phone .kv dt{flex:none;max-width:46%;color:#64748B;font-size:13.5px;font-weight:400}.phone .kv dd{flex:1;text-align:right;font-weight:600;font-size:14.5px;color:#0F172A;margin:0}
+.phone .tw{border:1px solid #E2E8F0;border-radius:14px}.phone .tbl{font-size:13.5px}.phone .tbl th{background:#F1F5F9;color:#475569;font:600 12.5px/18px var(--ff);border-bottom:1px solid #E2E8F0;padding:9px 10px}.phone .tbl td{border-bottom:1px solid #EEF2F6;padding:9px 10px;min-width:0;background:#fff!important;position:static!important;box-shadow:none!important}
+.phone .tbl:has(td>.acts) thead th:last-child{position:static;box-shadow:none;background:#F1F5F9}
+.phone .scan{border:0;border-radius:18px;padding:18px;font-size:17px;line-height:24px;box-shadow:0 8px 20px -10px rgba(15,23,42,.4)}.phone .scan-c{font-size:12px;letter-spacing:.08em}
+.phone .code{text-align:center}.phone .bigcode{font-size:46px;line-height:56px;letter-spacing:8px;font-weight:700;color:#007888}
+.phone .qr{border:0;box-shadow:0 0 0 1px #E2E8F0;border-radius:14px;padding:10px}
+.phone .yards{grid-template-columns:1fr;gap:0}.phone .dot{width:46px;height:46px;border:3px solid #fff;box-shadow:0 0 0 2px #17B26A,0 4px 10px -4px rgba(15,23,42,.4)}.phone .dot.wa{box-shadow:0 0 0 2px #DC6803,0 4px 10px -4px rgba(15,23,42,.4)}
+.phone .tabs{border-bottom:0;background:#EEF2F6;border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}.phone .tab{flex:1;min-height:38px;border:0;border-radius:9px;margin:0;font:600 13.5px/18px var(--ff);color:#475569;padding:8px;background:transparent;justify-content:center;text-align:center}.phone .tab.on{background:#fff;color:#00454E;box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.phone .thu-box{border:0;border-radius:16px;background:#FEF0C7}.phone .vgrid.one{grid-template-columns:1fr}.phone .vcard{border:1px solid #E2E8F0;border-radius:14px}
+.phone .exam-row{gap:12px}.phone .avatar{border-radius:14px;width:46px;height:46px;font-size:18px}
+.phone .m-nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #E2E8F0;padding:6px 8px 10px;flex:none}
+.phone .m-nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:52px;color:#64748B;text-decoration:none;font:500 11.5px/16px var(--ff);box-shadow:none;border-radius:12px}
+.phone .m-nav a.on{color:#007888;box-shadow:none;font-weight:600}.phone .m-nav a.on .ico{stroke-width:2.2}
+.m-bd{position:absolute;top:2px;left:50%;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#D92D20;color:#fff;font:700 11px/18px var(--ff);font-style:normal;text-align:center;border:1.5px solid #fff}
+.appnote{max-width:300px;font-size:14px;line-height:21px;color:#475569;padding-top:40px}.appnote h3{font-size:16px;margin:0 0 8px}
+@media(max-width:820px){.appwrap{padding:0;background:#fff}.phone{width:100%;height:auto;max-height:none;min-height:calc(100vh - 40px);border:0;border-radius:0;box-shadow:none}.m-status,.m-cap{display:none}.m-hero,.m-bar{padding-right:18px}}
+.phone .noti{flex-wrap:wrap}.phone .noti>div:first-child{flex:1 1 150px}.phone .noti>div+div{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 auto;max-width:100%}.phone .noti>div+div:has(.btn+.btn){flex:1 1 100%}.phone .noti>div+div:has(.btn+.btn) .btn{flex:1 1 auto}
