@@ -7,14 +7,17 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 <style>
-html,body{height:100%;margin:0}
+html{height:100%}body{height:100%;margin:0}
 .duo-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0b2d33;color:#fff;padding:8px 16px;font-size:14px}
 .duo-top a{color:#FBB12F}
 .duo-top select,.duo-top button{min-height:36px;font-size:14px}.duo-top select{max-width:420px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:calc(100% - 58px);padding:8px;background:#0b2d33;box-sizing:border-box}
+.duo-who{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 0;background:#0b2d33;color:#fff;font-size:13.5px;line-height:19px}
+.duo-who div{background:#12424A;border:1px solid #2E6B74;border-left:5px solid #FBB12F;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column}.duo-who b{font-size:14px}.duo-who span{color:#D5E9EC}
+body{display:flex;flex-direction:column}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0;padding:8px;background:#0b2d33;box-sizing:border-box}
 .duo.n3{grid-template-columns:1fr 1fr 420px}
 .duo iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff}
-@media(max-width:900px){.duo,.duo.n3{grid-template-columns:1fr;height:auto}.duo iframe{height:85vh}}
+@media(max-width:900px){.duo-who{grid-template-columns:1fr}.duo,.duo.n3{grid-template-columns:1fr;height:auto;flex:none}.duo iframe{height:85vh}}
 </style>
 </head>
 <body>
@@ -22,26 +25,43 @@ html,body{height:100%;margin:0}
   <b>Hai vai trò song song</b>
   <span>Mỗi khung là một phiên đăng nhập riêng, dùng chung một cơ sở dữ liệu. Thao tác ở khung này, khung kia tự cập nhật.</span>
   <label>Kịch bản
-    <select id="kb">
-      <option value="">Tự chọn vai trò trong từng khung</option>
-      <option value="/thue/SAN-01|/app/thu-tien">Khách trả tiền mặt và Nhân viên thu tiền bằng mã QR (Quy trình 21)</option>
-      <option value="/thue/SAN-01|/app/quet">Khách thuê bằng mã QR và Nhân viên sân (Quy trình 15, 17, 21)</option>
-      <option value="/hoc|/app">Học viên và Giáo viên điểm danh, lớp trực tuyến (Quy trình 8, 9)</option>
-      <option value="/toi/ca-thi|/app/coi-thi">Thí sinh và Người coi thi (Quy trình 12)</option>
-      <option value="/khoa-hoc|/qt/tuyen-sinh/cho-duyet">Người đăng ký học và Giáo vụ duyệt hồ sơ, xếp lớp (Quy trình 3, 6)</option>
-      <option value="/qt/tai-chinh/hoan-tien|/qt/tai-chinh/hoan-tien">Người đề nghị hoàn tiền và Người duyệt (Quy trình 23)</option>
-      <option value="/app/ca-thu|/qt/tai-chinh/ca-thu">Người thu tiền mặt và Kế toán nhận tiền nộp (Quy trình 21)</option>
-    </select>
+    <select id="kb"><option value="">Tự chọn vai trò trong từng khung</option></select>
   </label>
+  <button id="again" class="btn sm" hidden>Vào lại đúng vai trò của kịch bản</button>
   <button id="b3" class="btn sm">Thêm khung thứ ba</button>
   <span style="flex:1"></span><a href="index.html">Về một cửa sổ</a>
 </div>
+<div class="duo-who" id="who" hidden></div>
 <div class="duo" id="duo">
   <iframe id="fa" src="index.html?s=A#/" title="Khung A"></iframe>
   <iframe id="fb" src="index.html?s=B#/dang-nhap" title="Khung B"></iframe>
 </div>
 <script>
-document.getElementById('kb').onchange=function(){var v=this.value.split('|');if(v.length<2)return;document.getElementById('fa').contentWindow.location.hash=v[0];document.getElementById('fb').contentWindow.location.hash=v[1];};
+/* Mỗi kịch bản khai báo sẵn tài khoản và màn hình mở đầu cho từng khung. u rỗng = Khách vãng lai (chưa đăng nhập). */
+var KB=[
+ {t:'Khách trả tiền mặt và Nhân viên thu tiền bằng mã QR (Quy trình 21)',f:[{u:'',p:'/thue/SAN-01',v:'Khách vãng lai',h:'Chọn giờ, chọn xe, bấm Tiếp tục, nhập số điện thoại, chọn Tiền mặt để hiện mã QR.'},{u:'nvsan',p:'/app/thu-tien',v:'Nhân viên sân',h:'Nhập Mã thu tiền khách đưa, xem thông tin, bấm Xác nhận đã thu đủ tiền.'}]},
+ {t:'Khách thuê bằng mã QR và Nhân viên sân (Quy trình 15, 17, 21)',f:[{u:'',p:'/thue/SAN-01',v:'Khách vãng lai',h:'Đặt sân và xe, thanh toán bằng mã QR, giữ lại mã phiếu thuê.'},{u:'nvsan',p:'/app/quet',v:'Nhân viên sân',h:'Nhập mã phiếu thuê của khách, giao phương tiện, sau đó nhận lại.'}]},
+ {t:'Học viên và Giáo viên điểm danh, lớp trực tuyến (Quy trình 8, 9)',f:[{u:'0900000201',p:'/hoc',v:'Học viên Nguyễn Văn An',h:'Xem buổi học hôm nay, bấm Quét mã điểm danh hoặc Vào lớp.'},{u:'gvlt',p:'/app/lich-day',v:'Giáo viên lý thuyết Ngô Văn Sơn',h:'Mở buổi dạy hôm nay, bấm Điểm danh để hiện mã QR cho học viên.'}]},
+ {t:'Thí sinh và Người coi thi (Quy trình 12)',f:[{u:'0900000204',p:'/toi/ca-thi',v:'Thí sinh Phạm Thị Dung',h:'Chờ người coi thi xác minh và mở bài, rồi bấm Làm bài.'},{u:'coithi',p:'/app/coi-thi',v:'Người coi thi Vũ Đức Anh',h:'Mở ca thi, xác minh thí sinh, bấm Mở bài.'}]},
+ {t:'Người đăng ký học và Giáo vụ duyệt hồ sơ, xếp lớp (Quy trình 3, 6)',f:[{u:'',p:'/khoa-hoc',v:'Khách vãng lai',h:'Chọn khóa học, bấm Đăng ký học, nhập thông tin và thanh toán.'},{u:'giaovu',p:'/qt/tuyen-sinh/cho-duyet',v:'Giáo vụ Nguyễn Thị Hồng',h:'Duyệt hồ sơ vừa đăng ký, sau đó mở Xếp lớp.'}]},
+ {t:'Người đề nghị hoàn tiền và Người duyệt (Quy trình 23)',f:[{u:'giaovu',p:'/qt/tai-chinh/hoan-tien',v:'Giáo vụ Nguyễn Thị Hồng (người đề nghị)',h:'Lập đề nghị hoàn tiền cho một đơn hàng đã thanh toán.'},{u:'ketoan',p:'/qt/tai-chinh/hoan-tien',v:'Kế toán Võ Thị Mai (người duyệt)',h:'Duyệt đề nghị; người đề nghị không tự duyệt được.'}]},
+ {t:'Người thu tiền mặt và Kế toán nhận tiền nộp (Quy trình 21)',f:[{u:'nvsan',p:'/app/ca-thu',v:'Nhân viên sân Trương Văn Bảy',h:'Mở ca thu, thu tiền mặt, cuối ca bấm Nộp tiền.'},{u:'ketoan',p:'/qt/tai-chinh/ca-thu',v:'Kế toán Võ Thị Mai',h:'Xác nhận số tiền người thu nộp, xử lý chênh lệch nếu có.'}]}
+];
+var kb=document.getElementById('kb'),who=document.getElementById('who'),again=document.getElementById('again');
+KB.forEach(function(k,i){var o=document.createElement('option');o.value=i;o.textContent=k.t;kb.appendChild(o);});
+function ready(fr,cb,n){var w=fr.contentWindow;n=n||0;try{if(w&&w.S&&w.S.db&&w.S.setSession&&w.document.querySelector('.sim,.sim-mini'))return cb(w);}catch(e){}if(n<200)setTimeout(function(){ready(fr,cb,n+1);},100);}
+function vao(fr,f){ready(fr,function(w){var S=w.S,id=f.u?S.val('SELECT id FROM tai_khoan WHERE ten_dang_nhap=?',[f.u]):null;
+  if(f.u&&!id){alert('Không tìm thấy tài khoản mẫu "'+f.u+'". Bấm Dữ liệu trên thanh mô phỏng rồi Khởi tạo lại dữ liệu mẫu.');return;}
+  if(id)S.loginAs(id,'Đổi vai trò (mô phỏng, hai vai trò song song)');else S.setSession({});
+  if(S.closeModals)S.closeModals();if(S.commit)S.commit();w.location.hash=f.p;S.render();});}
+function ap(i){var k=KB[i];if(!k){who.hidden=true;again.hidden=true;return;}
+  var fr=[document.getElementById('fa'),document.getElementById('fb')];
+  k.f.forEach(function(f,n){vao(fr[n],f);});
+  who.innerHTML=k.f.map(function(f,n){return '<div><b>Khung '+'AB'[n]+': '+f.v+'</b><span>'+f.h+'</span></div>';}).join('');
+  who.hidden=false;again.hidden=false;try{localStorage.setItem('sgb_duo_kb',i);}catch(e){}}
+kb.onchange=function(){ap(this.value===''?-1:+this.value);};
+again.onclick=function(){ap(+kb.value);};
+(function(){var m=/[?&]kb=(\d+)/.exec(location.search);if(m&&KB[+m[1]]){kb.value=m[1];ap(+m[1]);}})();
 document.getElementById('b3').onclick=function(){var d=document.getElementById('duo');if(document.getElementById('fc'))return;var f=document.createElement('iframe');f.id='fc';f.title='Khung C';f.src='index.html?s=C#/dang-nhap';d.appendChild(f);d.classList.add('n3');this.disabled=true;};
 </script>
 </body>
